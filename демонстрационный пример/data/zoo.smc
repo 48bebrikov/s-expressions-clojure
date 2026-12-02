@@ -1,0 +1,218 @@
+{:format "SMC"
+ :version 1
+ :root
+ ["zoo" {"id" "world-zoo" "name" "World Zoo"}
+  [
+   ["name" {} ["World Zoo"]]
+   ["description" {} ["An animal information catalog featuring animal groups, characteristics, and subspecies."]]
+
+   ["mammals" {"id" "mammals" "title" "Mammals"}
+    [
+     ["animal" {"id" "tiger" "scientific-name" "Panthera tigris"}
+      [
+       ["name" {} ["Tiger"]]
+       ["description" {} ["A large predatory cat with a distinctive striped coat."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Carnivore"]]
+         ["habitat" {} ["Forests and grasslands of Asia"]]
+         ["weight" {} ["100-300 kg"]]
+         ["lifespan" {} ["10-15 years in the wild"]]
+         ["conservation-status" {} ["Endangered"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "bengal"}
+          [
+           ["name" {} ["Bengal tiger"]]
+           ["range" {} ["India, Bangladesh, Nepal, and Bhutan"]]
+          ]]
+         ["subspecies-item" {"id" "amur"}
+          [
+           ["name" {} ["Amur tiger"]]
+           ["range" {} ["Russian Far East and northeastern China"]]
+          ]]
+         ["subspecies-item" {"id" "sumatran"}
+          [
+           ["name" {} ["Sumatran tiger"]]
+           ["range" {} ["Island of Sumatra"]]
+          ]]
+        ]]
+      ]]
+
+     ["animal" {"id" "elephant" "scientific-name" "Loxodonta africana"}
+      [
+       ["name" {} ["African elephant"]]
+       ["description" {} ["The largest living land animal."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Herbivore"]]
+         ["habitat" {} ["African savannas and forests"]]
+         ["weight" {} ["2000-6000 kg"]]
+         ["lifespan" {} ["60-70 years"]]
+         ["conservation-status" {} ["Endangered"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "savanna"}
+          [
+           ["name" {} ["African savanna elephant"]]
+           ["range" {} ["Savannas of sub-Saharan Africa"]]
+          ]]
+         ["subspecies-item" {"id" "forest"}
+          [
+           ["name" {} ["African forest elephant"]]
+           ["range" {} ["Tropical forests of Central and West Africa"]]
+          ]]
+        ]]
+      ]]
+
+     ["animal" {"id" "red-panda" "scientific-name" "Ailurus fulgens"}
+      [
+       ["name" {} ["Red panda"]]
+       ["description" {} ["A small tree-dwelling mammal with reddish fur."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Primarily bamboo"]]
+         ["habitat" {} ["Mountain forests of the Himalayas"]]
+         ["weight" {} ["3-6 kg"]]
+         ["lifespan" {} ["8-10 years in the wild"]]
+         ["conservation-status" {} ["Endangered"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "himalayan"}
+          [
+           ["name" {} ["Himalayan red panda"]]
+           ["range" {} ["Nepal, Bhutan, and northern India"]]
+          ]]
+         ["subspecies-item" {"id" "chinese"}
+          [
+           ["name" {} ["Chinese red panda"]]
+           ["range" {} ["Southwestern China and northern Myanmar"]]
+          ]]
+        ]]
+      ]]
+    ]]
+
+   ["birds" {"id" "birds" "title" "Birds"}
+    [
+     ["animal" {"id" "eagle" "scientific-name" "Aquila chrysaetos"}
+      [
+       ["name" {} ["Golden eagle"]]
+       ["description" {} ["A large diurnal bird of prey from the hawk family."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Carnivore"]]
+         ["habitat" {} ["Mountains, steppes, and open landscapes"]]
+         ["weight" {} ["3-6.5 kg"]]
+         ["lifespan" {} ["Up to 30 years in the wild"]]
+         ["conservation-status" {} ["Least Concern"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "european"}
+          [
+           ["name" {} ["European golden eagle"]]
+           ["range" {} ["Europe and western Asia"]]
+          ]]
+         ["subspecies-item" {"id" "japanese"}
+          [
+           ["name" {} ["Japanese golden eagle"]]
+           ["range" {} ["Japanese islands"]]
+          ]]
+        ]]
+      ]]
+
+     ["animal" {"id" "penguin" "scientific-name" "Aptenodytes forsteri"}
+      [
+       ["name" {} ["Emperor penguin"]]
+       ["description" {} ["The largest living species of penguin."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Fish, squid, and crustaceans"]]
+         ["habitat" {} ["Antarctica"]]
+         ["weight" {} ["22-45 kg"]]
+         ["lifespan" {} ["15-20 years"]]
+         ["conservation-status" {} ["Least Concern"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "emperor"}
+          [
+           ["name" {} ["Emperor penguin"]]
+           ["range" {} ["Antarctic coast and surrounding sea ice"]]
+          ]]
+        ]]
+      ]]
+
+     ["animal" {"id" "parrot" "scientific-name" "Ara ararauna"}
+      [
+       ["name" {} ["Blue-and-yellow macaw"]]
+       ["description" {} ["A brightly colored large parrot with a powerful beak and long tail."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Fruits, nuts, and seeds"]]
+         ["habitat" {} ["Tropical forests of South America"]]
+         ["weight" {} ["0.9-1.3 kg"]]
+         ["lifespan" {} ["30-50 years"]]
+         ["conservation-status" {} ["Least Concern"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "blue-yellow"}
+          [
+           ["name" {} ["Blue-and-yellow macaw"]]
+           ["range" {} ["Northern South America"]]
+          ]]
+        ]]
+      ]]
+    ]]
+
+   ["reptiles" {"id" "reptiles" "title" "Reptiles"}
+    [
+     ["animal" {"id" "nile-crocodile" "scientific-name" "Crocodylus niloticus"}
+      [
+       ["name" {} ["Nile crocodile"]]
+       ["description" {} ["A large reptile that lives in freshwater habitats across Africa."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Carnivore"]]
+         ["habitat" {} ["Rivers, lakes, and swamps of Africa"]]
+         ["weight" {} ["200-750 kg"]]
+         ["lifespan" {} ["Up to 70-100 years"]]
+         ["conservation-status" {} ["Least Concern"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "nile"}
+          [
+           ["name" {} ["Nile crocodile"]]
+           ["range" {} ["Sub-Saharan Africa"]]
+          ]]
+        ]]
+      ]]
+
+     ["animal" {"id" "green-iguana" "scientific-name" "Iguana iguana"}
+      [
+       ["name" {} ["Green iguana"]]
+       ["description" {} ["A large tree-dwelling lizard native to Central and South America."]]
+       ["characteristics" {}
+        [
+         ["diet" {} ["Primarily herbivorous"]]
+         ["habitat" {} ["Tropical forests near bodies of water"]]
+         ["weight" {} ["Up to 8 kg"]]
+         ["lifespan" {} ["10-15 years"]]
+         ["conservation-status" {} ["Least Concern"]]
+        ]]
+       ["subspecies" {}
+        [
+         ["subspecies-item" {"id" "green"}
+          [
+           ["name" {} ["Common green iguana"]]
+           ["range" {} ["Central and South America"]]
+          ]]
+        ]]
+      ]]
+    ]]
+  ]]}
