@@ -4,11 +4,17 @@
  {:test
   {:extra-paths ["test"]
    :main-opts
-   ["-e" "(require 'clojure.test 'tree-data.core-test 'tree-data.query-test 'tree-data.schema-test)"
-    "-e" "(when-not (clojure.test/successful? (clojure.test/run-tests 'tree-data.core-test 'tree-data.query-test 'tree-data.schema-test)) (System/exit 1))"]}
+   ["-e" "(require 'clojure.test 'tree-data.core-test 'tree-data.query-test 'tree-data.schema-test 'tree-data.html-transform-test)"
+    "-e" "(when-not (clojure.test/successful? (clojure.test/run-tests 'tree-data.core-test 'tree-data.query-test 'tree-data.schema-test 'tree-data.html-transform-test)) (System/exit 1))"]}
+  :test-core
+  {:extra-paths ["test"]
+   :main-opts   ["-m" "tree-data.core-test"]}
   :test-query
   {:extra-paths ["test"]
    :main-opts   ["-m" "tree-data.query-test"]}
   :test-schema
   {:extra-paths ["test"]
-   :main-opts   ["-m" "tree-data.schema-test"]}}}
+   :main-opts   ["-m" "tree-data.schema-test"]}
+  :test-html
+  {:extra-paths ["test"]
+   :main-opts   ["-m" "tree-data.html-transform-test"]}}}
