@@ -1,5 +1,5 @@
 (ns tree-data.html-transform-test
-  (:require [clojure.test :refer [deftest is testing]]
+  (:require [clojure.test :as test :refer [deftest is testing]]
             [tree-data.html-transform :as transform]
             [tree-data.core :as tree]))
 (def university
@@ -473,3 +473,7 @@
             "<ul><li data-id=\"1\" class=\"teacher\">Анна</li><li data-id=\"2\">Иван</li><li data-id=\"3\">Мария</li></ul>"
             (slurp file-path)))
       (.delete (java.io.File. file-path)))))
+
+(defn -main [& _]
+  (when-not (test/successful? (test/run-tests 'tree-data.html-transform-test))
+    (System/exit 1)))

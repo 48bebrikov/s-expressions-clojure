@@ -281,7 +281,51 @@
         (is (contains? locs "/data/json-node/value[1]/tags"))
         (is (contains? locs "/data/json-node/value[1]/tags[2]"))
         ;; Внутри :any-content известные элементы схемы тоже проверяются.
-        (is (contains? locs "/data/any-node/b/value[1]"))))))
+        (is (contains? locs "/data/any-node/b/value[1]")))))
+
+  (testing "Числовые ограничения и кратность списка в :values"
+    (let [num-schema
+          (s/create-schema
+            {:root "nums"
+             :elements
+             {"nums"    {:children [:sequence
+                                    "floats"
+                                    "ints"
+                                    "at-least-one-int"
+                                    "bounded-count"
+                                    "both"]}
+              "floats"           {:values {:type :float :min 0.0 :max 1.0}}
+              "ints"             {:values {:type :int :min 1 :max 10}}
+              "at-least-one-int" {:values {:type :int :min 1 :max :unbounded}}
+              "bounded-count"    {:values {:type :int :min-items 2 :max-items 3}}
+              "both"             {:values {:type {:type :float :min 0.0 :max 1.0}
+                                           :min 2 :max 3}}}})]
+      (is (true? (s/valid?
+                   (tree/create-tree
+                     "nums" {}
+                     [["floats" {} [0.0 0.5 1.0]]
+                      ["ints" {} [1 5 10]]
+                      ["at-least-one-int" {} [100]]
+                      ["bounded-count" {} [-5 42]]
+                      ["both" {} [0.2 0.8]]])
+                   num-schema)))
+      (let [res (s/validate
+                  (tree/create-tree
+                    "nums" {}
+                    [["floats" {} [1.5]]
+                     ["ints" {} [99]]
+                     ["at-least-one-int" {} []]
+                     ["bounded-count" {} [1]]
+                     ["both" {} [2.0]]])
+                  num-schema)]
+        (is (false? (:valid? res)))
+        (is (= [:invalid-value-type
+                :invalid-value-type
+                :invalid-value-count
+                :invalid-value-count
+                :invalid-value-count
+                :invalid-value-type]
+               (error-codes res)))))))
 
 (deftest children-order-and-cardinality-tests
   (testing "Нежадное сопоставление sequence и вложенных групп с обнуляемыми повторениями"

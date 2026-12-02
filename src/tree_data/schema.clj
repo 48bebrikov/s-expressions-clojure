@@ -349,14 +349,29 @@
     (throw (ex-info "Некорректная спецификация поля или атрибута."
                     (assoc context :spec spec)))))
 
+(def ^:private numeric-type-names
+  #{:int :integer :float :number})
+
+(defn- values-items-wrapper?
+  "Определяет обёртку списка значений {:type ... :min-items ... :max-items ...} для :values."
+  [vs]
+  (and (map? vs)
+       (every? #{:type :min-items :max-items} (keys vs))
+       (or (contains? vs :min-items)
+           (contains? vs :max-items))))
+
 (defn- values-list-wrapper?
-  "Определяет обёртку списка значений {:type ... :min ... :max ...} для :values."
+  "Определяет обёртку списка значений {:type ... :min ... :max ...} для :values.
+   Для встроенных числовых типов (:int, :integer, :float, :number) ключи :min и :max
+   относятся к числовым ограничениям типа, если только :max не равен :unbounded."
   [vs]
   (and (map? vs)
        (every? #{:type :min :max} (keys vs))
        (or (contains? vs :min)
            (contains? vs :max)
-           (not (contains? vs :type)))))
+           (not (contains? vs :type)))
+       (or (not (contains? numeric-type-names (:type vs)))
+           (= :unbounded (:max vs)))))
 
 (defn- compile-values-spec
   [raw-types elem-spec context]
@@ -387,6 +402,16 @@
           (and (vector? vs) (= :tuple (first vs)))
           {:mode :tuple
            :types (mapv #(compile-type raw-types #{} false % vctx) (subvec vs 1))}
+
+          (values-items-wrapper? vs)
+          (let [min-v  (get vs :min-items 0)
+                max-v  (get vs :max-items :unbounded)
+                t-spec (get vs :type :any)]
+            (validate-bounds! min-v max-v :min-items :max-items vctx)
+            {:mode :list
+             :type (compile-type raw-types #{} false t-spec vctx)
+             :min min-v
+             :max max-v})
 
           (values-list-wrapper? vs)
           (let [min-v  (get vs :min 0)

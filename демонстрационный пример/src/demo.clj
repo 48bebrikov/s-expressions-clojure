@@ -60,7 +60,8 @@
      {:match "//subspecies-item" :tag "li" :attributes {:rename {"id" "data-id"}}}
      {:match "//subspecies-item/name" :tag "strong" :attributes {:copy false}}
      {:match "//description" :tag "p" :attributes {:copy false}}
-     {:match "//characteristics" :tag "dl" :attributes {:copy false}}
+     {:match "//characteristics" :tag "div"
+      :attributes {:copy false :set {"class" "characteristics"}}}
      {:match "//diet" :tag "div" :attributes {:set {"class" "diet"}}}
      {:match "//habitat" :tag "div" :attributes {:set {"class" "habitat"}}}
      {:match "//weight" :tag "div" :attributes {:set {"class" "weight"}}}
@@ -111,6 +112,7 @@
                 (println "\nМодуль QUERY")
                 (let [animal-query (query/parse-query "/zoo//animal")
                       animals (query/select-nodes edited animal-query)
+                      tigers (query/select-nodes edited "//animal[@id='tiger']")
                       queried (query/update-nodes
                                 edited "//description"
                                 #(update % 2 (fn [content]
@@ -118,22 +120,31 @@
                                                            (if (string? value) (str value " (checked)") value))
                                                        content))))]
                      (check! "парсинг и выборка животных" (= 8 (count animals)))
+                     (check! "поиск по атрибуту //animal[@id='tiger']" (= 1 (count tigers)))
                      (check! "массовое обновление description"
                              (every? #(re-find #"\(checked\)" (first (tree/node-content %)))
                                      (query/select-nodes queried "//description")))
 
                      (println "\nМодуль SCHEMA")
-                     (let [validation (schema/validate queried zoo-schema)]
+                     (let [validation (schema/validate queried zoo-schema)
+                           broken-doc (-> queried
+                                          (tree/update-attributes [] {"name" "World Zoo - Broken"})
+                                          (tree/remove-node (conj tiger-path "name")))
+                           invalid-validation (schema/validate broken-doc zoo-schema)]
                           (check! "документ соответствует схеме" (:valid? validation))
                           (when-not (:valid? validation)
                                     (println (schema/format-errors validation)))
+                          (check! "некорректный документ отклоняется схемой"
+                                  (not (:valid? invalid-validation)))
+                          (println "Пример отчёта об ошибках валидации:")
+                          (println (schema/format-errors invalid-validation))
 
                           (println "\nМодуль HTML-TRANSFORM и сохранение")
                           (tree/save-tree queried updated-file)
                           (check! "изменённый документ сохранён" (.exists (java.io.File. updated-file)))
                           (let [reloaded (tree/load-tree updated-file)
-                                html-text (html/transform-to-html reloaded zoo-html-template html-file)]
+                                html-path (html/transform-to-html reloaded zoo-html-template html-file)]
                                (check! "HTML-файл создан" (.exists (java.io.File. html-file)))
                                (println "SMC:" updated-file)
-                               (println "HTML:" html-text)
+                               (println "HTML:" html-path)
                                (println "\nВсе проверки завершены")))))))

@@ -434,3 +434,7 @@
                    (tree/load-tree "tree.txt"))))
       (finally
         (.delete temp-file)))))
+
+(defn -main [& _]
+  (when-not (test/successful? (test/run-tests 'tree-data.core-test))
+    (System/exit 1)))

@@ -1,6 +1,6 @@
 # Представление данных в S-выражениях
 
-**Авицинов Антон 26225, Галич Ирина 26225**
+**Авцинов Антон 26225, Галич Ирина 26225**
 
 ## 1. Постановка задачи
 
@@ -144,4 +144,4 @@ S-выражения позволяют описывать вложенные с
 
 Теоретические источники: [структуры данных Clojure](https://clojure.org/reference/data_structures), [сравнение SAX и DOM](https://docs.oracle.com/javase/tutorial/jaxp/sax/when.html), [XPath](https://www.w3.org/TR/xpath/), [XML Schema](https://www.w3.org/TR/xmlschema-0/), [XSLT](https://www.w3.org/TR/xslt-30/).
 
-Руководство по реализации и запуску: [docs/USAGE.md](docs/USAGE.md).
+Руководство по реализации и запуску: [Описание.md](Описание.md).
